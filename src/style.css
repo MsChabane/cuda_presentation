@@ -21,7 +21,36 @@ h3 { margin: 0 0 6px; font-size: 16px; }
 i { font-style: italic; }
 
 /* ---------- Deck shell ---------- */
-.deck { display: flex; flex-direction: column; height: 100vh; }
+.deck { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 24px; background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--line); backdrop-filter: blur(8px);
+}
+.topbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topbar-logo {
+  background: var(--nv); color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 0.06em;
+  padding: 6px 10px; border-radius: 9px; box-shadow: 0 3px 8px rgba(118, 185, 0, 0.35);
+}
+.topbar-title {
+  font-size: 14px; font-weight: 600; color: #334155;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fs-btn { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.fs-btn svg { width: 16px; height: 16px; display: block; }
+.fs-btn .icon-compress { display: none; }
+body.is-fullscreen .fs-btn .icon-expand { display: none; }
+body.is-fullscreen .fs-btn .icon-compress { display: block; }
+body.is-fullscreen .fs-btn {
+  background: var(--nv); border-color: var(--nv); color: #fff;
+  box-shadow: 0 4px 12px rgba(118, 185, 0, 0.35);
+}
+body.is-fullscreen .fs-btn:hover { background: var(--nv-d); border-color: var(--nv-d); color: #fff; }
+:fullscreen .deck { height: 100%; }
+@media (max-width: 640px) {
+  .topbar { padding: 8px 14px; }
+  .topbar-title { display: none; }
+}
 .progress { height: 6px; background: var(--line); }
 #progress { height: 100%; width: 0; background: var(--nv); transition: width 0.4s ease; }
 .stage { flex: 1; min-height: 0; position: relative; }
@@ -445,4 +474,113 @@ pre.code {
 @media (max-width: 900px) {
   .rt-bottom { grid-template-columns: 1fr; }
   .ver-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Thank you slide ---------- */
+.thanks {
+  position: relative; display: grid; justify-items: center; gap: 26px;
+  padding: 20px 0 8px; text-align: center;
+  /* The colour wash is purely decorative, so clip it to the slide instead of stretching the page. */
+  overflow: clip; overflow-clip-margin: 14px;
+}
+/* Soft colour wash behind the card. Radial gradients fade to transparent, so there is no hard edge. */
+.thanks::before,
+.thanks::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; border-radius: 50%;
+}
+.thanks::before { width: 620px; height: 420px; left: -4%; top: 2%; background: radial-gradient(closest-side, rgba(118, 185, 0, 0.24), transparent); }
+.thanks::after { width: 560px; height: 400px; right: -4%; top: 16%; background: radial-gradient(closest-side, rgba(14, 165, 233, 0.16), transparent); }
+.thanks-slide.active .thanks::before { animation: thanksDrift 9s ease-in-out infinite; }
+.thanks-slide.active .thanks::after { animation: thanksDrift 11s ease-in-out -3s infinite reverse; }
+@keyframes thanksDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, 30px) scale(1.12); }
+  66% { transform: translate(-30px, 50px) scale(0.94); }
+}
+
+.thanks-checker {
+  position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: 0; pointer-events: none;
+  display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; padding: 0 4px; align-content: start;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+.thanks-checker i { display: block; height: 14px; border-radius: 4px; background: var(--nv); opacity: 0.22; transform-origin: left center; }
+.thanks-slide.active .thanks-checker i { animation: thanksCell 2.4s ease-in-out infinite; }
+
+.thanks-card {
+  position: relative; z-index: 1; width: min(100%, 760px);
+  background: rgba(255, 255, 255, 0.92); border: 1px solid var(--line); border-radius: 26px;
+  padding: 44px 46px 38px; box-shadow: 0 18px 44px rgba(15, 23, 42, 0.13);
+}
+.thanks-slide.active .thanks-card { animation: thanksPop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes thanksPop {
+  from { opacity: 0; transform: translateY(26px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.thanks-kicker {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--nv-d); background: rgba(118, 185, 0, 0.15); padding: 6px 14px; border-radius: 99px;
+}
+.thanks-title {
+  margin: 18px 0 0; font-size: clamp(56px, 9vw, 104px); letter-spacing: -0.04em; line-height: 1;
+  display: flex; justify-content: center; align-items: baseline; gap: 0.22em; flex-wrap: wrap;
+}
+.thanks-title span { display: inline-block; color: var(--nv); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .thanks-title span {
+    background: linear-gradient(100deg, var(--nv-d), var(--nv) 45%, #a3e635 70%, var(--nv));
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.thanks-slide.active .thanks-title span { animation: thanksShine 3.2s linear infinite, thanksBounce 2.6s ease-in-out infinite; }
+@keyframes thanksShine { from { background-position: 120% 0; } to { background-position: -130% 0; } }
+@keyframes thanksBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.thanks-sub { margin-top: 14px; font-size: 17px; color: #475569; }
+.thanks-line { height: 3px; margin: 28px auto 24px; border-radius: 3px; background: var(--line); overflow: hidden; position: relative; }
+.thanks-line::after {
+  content: ""; position: absolute; inset: 0; width: 40%; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--nv), transparent);
+}
+.thanks-slide.active .thanks-line::after { animation: thanksSweep 2.2s ease-in-out infinite; }
+@keyframes thanksSweep { from { transform: translateX(-110%); } to { transform: translateX(360%); } }
+.thanks-card .names { text-align: left; margin-top: 0; }
+.thanks-card .name { animation: none; }
+
+.thanks-dots { position: relative; z-index: 1; display: flex; gap: 10px; }
+.thanks-dots span {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--nv);
+  box-shadow: 0 3px 8px rgba(118, 185, 0, 0.4);
+}
+.thanks-slide.active .thanks-dots span { animation: thanksDot 1.3s ease-in-out infinite; }
+.thanks-dots span:nth-child(2) { animation-delay: 0.15s !important; }
+.thanks-dots span:nth-child(3) { animation-delay: 0.3s !important; }
+.thanks-dots span:nth-child(4) { animation-delay: 0.45s !important; }
+.thanks-dots span:nth-child(5) { animation-delay: 0.6s !important; }
+@keyframes thanksDot {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-9px); opacity: 1; }
+}
+.thanks-slide.active .thanks-checker i:nth-child(3n) { animation-delay: -0.8s; }
+.thanks-slide.active .thanks-checker i:nth-child(3n+1) { animation-delay: -1.6s; }
+@keyframes thanksCell {
+  0%, 100% { transform: scaleX(0.35); opacity: 0.14; }
+  50% { transform: scaleX(1); opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanks-slide.active .thanks::before,
+  .thanks-slide.active .thanks::after,
+  .thanks-slide.active .thanks-card,
+  .thanks-slide.active .thanks-title span,
+  .thanks-slide.active .thanks-line::after,
+  .thanks-slide.active .thanks-dots span,
+  .thanks-slide.active .thanks-checker i { animation: none; }
+}
+@media (max-width: 600px) {
+  .thanks-card { padding: 30px 22px 26px; }
+  .thanks-card .names { grid-template-columns: 1fr; gap: 14px; }
 }

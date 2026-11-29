@@ -4,14 +4,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="src/style.css">
   <meta name="description"
     content="CUDA presentation: definition, history, CPU vs GPU, architecture, interactive simulation, libraries, alternatives, advantages and limitations." />
   <title>CUDA: Compute Unified Device Architecture | Presentation</title>
-  <link rel="stylesheet" href="src/style.css">
 </head>
 
 <body>
   <div class="deck">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-logo">CUDA</span>
+        <span class="topbar-title">Compute Unified Device Architecture</span>
+      </div>
+      <button class="btn fs-btn" id="fullscreenBtn" type="button" aria-pressed="false" title="Enter full screen (F)">
+        <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+        <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+        </svg>
+        <span id="fullscreenLabel">Full screen</span>
+      </button>
+    </header>
     <div class="progress">
       <div id="progress"></div>
     </div>
@@ -90,6 +107,10 @@
           <div class="card toc" data-goto="20">
             <p class="label">Section 09 · Pages 20-21</p>
             <h3>Conclusion and references</h3>
+          </div>
+          <div class="card toc" data-goto="22">
+            <p class="label">Closing · Page 22</p>
+            <h3>Thank you</h3>
           </div>
         </div>
       </section>
@@ -203,7 +224,7 @@
       <section class="slide" data-title="CUDA releases by year">
         <header class="slide-head">
           <div>
-            <p class="kicker">02 · History </p>
+            <p class="kicker">02 · History · Interactive</p>
             <h2>CUDA Toolkit Releases by Year</h2>
           </div>
         </header>
@@ -238,6 +259,7 @@
             not shown, and the archive has no CUDA 12.7, so 12.6 is followed by 12.8.</p>
         </div>
       </section>
+
 
 
       <!-- 5. CPU vs GPU DESIGN -->
@@ -1090,7 +1112,7 @@ int main() {
         </div>
       </section>
 
-      <!-- 19. REFERENCES -->
+      <!-- 20. REFERENCES -->
       <section class="slide" data-title="References">
         <header class="slide-head">
           <div>
@@ -1129,13 +1151,46 @@ int main() {
         </div>
       </section>
 
+      <!-- 21. THANK YOU -->
+      <section class="slide cover-slide thanks-slide" data-title="Thank you">
+        <div class="wrap">
+          <div class="thanks">
+            <div class="thanks-checker" id="thanksChecker" aria-hidden="true"></div>
+
+            <div class="thanks-card">
+              <span class="thanks-kicker">End of presentation</span>
+              <h2 class="thanks-title">Thank <span>You</span></h2>
+              <p class="thanks-sub">Thank you for your attention. We are happy to take your questions.</p>
+
+              <div class="thanks-line"></div>
+
+              <div class="names">
+                <div>
+                  <p class="label">Presented by</p>
+                  <p class="name">Messous Chabane</p>
+                  <p class="name">Hadjyahia Douaa</p>
+                </div>
+                <div>
+                  <p class="label">Supervised by</p>
+                  <p class="name">Dairi Abdelkader</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="thanks-dots" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <footer class="foot">
       <button class="btn" id="prev">&larr; Previous</button>
       <div id="dots"></div>
       <div class="foot-right">
-        <span id="counter">01 / 21</span>
+        <span id="counter">01 / 22</span>
         <button class="btn primary" id="next">Next &rarr;</button>
       </div>
     </footer>
