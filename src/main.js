@@ -42,6 +42,19 @@ function genDie() {
 	});
 }
 
+/* Decorative checkerboard behind the thank-you card */
+function genThanksChecker() {
+	const box = $("#thanksChecker");
+	if (!box) return;
+	const frag = document.createDocumentFragment();
+	for (let i = 0; i < 28; i++) {
+		const cell = make("i");
+		cell.style.animationDelay = `${-(i % 7) * 0.22}s`;
+		frag.appendChild(cell);
+	}
+	box.appendChild(frag);
+}
+
 function genDots() {
 	$$(".dots").forEach((d) => {
 		const v = Number(d.dataset.v);
@@ -92,19 +105,36 @@ const total = slides.length;
 let current = 0;
 
 function show(i) {
-	console.log("show", i);
 	current = Math.max(0, Math.min(total - 1, i));
-
 	slides.forEach((s, k) => s.classList.toggle("active", k === current));
 	$$("#dots button").forEach((b, k) =>
 		b.classList.toggle("active", k === current),
 	);
 	slides[current].scrollTop = 0;
 	$("#prev").disabled = current === 0;
-	$("#next").disabled = current === total - 1;
+	const nextBtn = $("#next");
+	const last = current === total - 1;
+	nextBtn.disabled = false;
+	nextBtn.textContent = last ? "Restart" : "Next \u2192";
+	nextBtn.title = last ? "Back to the first slide" : "";
 	$("#counter").textContent = `${pad(current + 1)} / ${pad(total)}`;
 	$("#progress").style.width = `${((current + 1) / total) * 100}%`;
 	animateBars(slides[current]);
+	restartThanksAnimation(slides[current]);
+}
+
+/* The thank-you slide restarts its entrance animation each time it is shown */
+let thanksLock = 0;
+function restartThanksAnimation(slide) {
+	if (!slide.classList.contains("thanks-slide")) return;
+	const card = $(".thanks-card", slide);
+	if (!card) return;
+	const key = ++thanksLock;
+	card.style.animation = "none";
+	requestAnimationFrame(() => {
+		if (key !== thanksLock) return;
+		card.style.animation = "";
+	});
 }
 
 function initNav() {
@@ -124,7 +154,9 @@ function initNav() {
 	});
 
 	$("#prev").addEventListener("click", () => show(current - 1));
-	$("#next").addEventListener("click", () => show(current + 1));
+	$("#next").addEventListener("click", () =>
+		show(current === total - 1 ? 0 : current + 1),
+	);
 
 	document.addEventListener("click", (e) => {
 		const t = e.target.closest("[data-goto]");
@@ -145,7 +177,7 @@ function initNav() {
 			case "PageDown":
 			case " ":
 				e.preventDefault();
-				show(current + 1);
+				show(current === total - 1 ? 0 : current + 1);
 				break;
 			case "ArrowLeft":
 			case "PageUp":
@@ -916,9 +948,60 @@ function initReleaseTimeline() {
 	selectRelease("13.5");
 }
 
+
+/* ================= Full screen toggle (top bar) ================= */
+function initFullscreen() {
+	const btn = $("#fullscreenBtn");
+	const label = $("#fullscreenLabel");
+	if (!btn || !label) return;
+
+	const isFullscreen = () => Boolean(document.fullscreenElement);
+
+	function sync() {
+		const on = isFullscreen();
+		document.body.classList.toggle("is-fullscreen", on);
+		btn.setAttribute("aria-pressed", String(on));
+		btn.title = on ? "Exit full screen (Esc)" : "Enter full screen (F)";
+		label.textContent = on ? "Exit full screen" : "Full screen";
+	}
+
+	async function toggleFullscreen() {
+		try {
+			if (isFullscreen()) {
+				await document.exitFullscreen();
+			} else if (document.documentElement.requestFullscreen) {
+				await document.documentElement.requestFullscreen();
+			}
+		} catch (err) {
+			/* Full screen can be blocked by the browser; keep the current state. */
+		}
+		sync();
+	}
+
+	if (!document.documentElement.requestFullscreen) {
+		btn.disabled = true;
+		btn.title = "Full screen is not supported in this browser";
+		return;
+	}
+
+	btn.addEventListener("click", toggleFullscreen);
+	document.addEventListener("fullscreenchange", sync);
+
+	document.addEventListener("keydown", (e) => {
+		if (e.key !== "f" && e.key !== "F") return;
+		if (e.altKey || e.ctrlKey || e.metaKey) return;
+		if (e.target.closest && e.target.closest("input, select, textarea")) return;
+		e.preventDefault();
+		toggleFullscreen();
+	});
+
+	sync();
+}
+
 /* ================= Boot ================= */
 genSquares();
 genDie();
+genThanksChecker();
 genDots();
 highlightCode();
 initNav();
@@ -927,5 +1010,5 @@ initWarp();
 initWorkflow();
 initSimulator();
 initReleaseTimeline();
-
+initFullscreen();
 show(0);
